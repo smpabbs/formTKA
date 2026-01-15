@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat Pernyataan TKA SMP ABBS - Cekpoin 1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+        
+        body { background-color: #525659; font-family: 'Inter', sans-serif; margin: 0; padding: 0; }
+
+        /* KUNCI UKURAN A4 */
+        #printable-area {
+            width: 210mm;
+            height: 296.5mm; /* Safety margin agar tidak pecah ke halaman 2 */
+            background: white;
+            padding: 10mm 15mm; 
+            margin: 0 auto;
+            box-sizing: border-box;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden; 
+        }
+
+        .header-text h1 { font-size: 18px; font-weight: 700; text-transform: uppercase; margin: 0; }
+        .header-text h2 { font-size: 20px; font-weight: 800; text-transform: uppercase; margin: -2px 0 0 0; }
+        .header-text p { font-size: 12px; margin: 2px 0 0 0; }
+        .header-links { font-size: 11px; font-weight: 700; margin-top: 2px; }
+
+        .form-row { display: flex; align-items: baseline; margin-bottom: 5px; font-size: 14px; }
+        .label { width: 160px; flex-shrink: 0; }
+        
+        input, select {
+            border: none;
+            border-bottom: 1px dotted #000;
+            outline: none;
+            flex-grow: 1;
+            font-size: 14px;
+            background: transparent;
+            padding: 0;
+        }
+
+        /* Styling saat PDF */
+        .is-pdf input, .is-pdf select { border-bottom: none !important; }
+        .is-pdf .no-print { display: none !important; }
+
+        #sig-canvas { border: 1px solid #f0f0f0; background: #fafafa; cursor: crosshair; touch-action: none; }
+
+        .btn-download {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #1d4ed8;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            cursor: pointer;
+            z-index: 100;
+        }
+    </style>
+</head>
+<body>
+
+    <button onclick="savePDF()" class="btn-download">Download PDF (1 Halaman)</button>
+
+    <div id="printable-area">
+        
+        <div class="flex items-center border-b-2 border-black pb-2 mb-4 flex-shrink-0">
+            <div class="w-24 h-24 mr-4 flex-shrink-0">
+                <img src="logo smpabbs.png" alt="Logo ABBS" class="w-full h-full object-contain">
+            </div>
+            <div class="header-text text-center flex-1">
+                <h1>Yayasan Al Abidin Surakarta</h1>
+                <h2>SMP ABBS Surakarta</h2>
+                <p>Jl Taruma Negara III, Banyuanyar, Banjarsari, Surakarta</p>
+                <div class="header-links">
+                    Email: smpabbs@alabidin.sch.id | laman: www.smpabbs.alabidin.sch.id
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center mb-6 flex-shrink-0">
+            <h3 class="font-bold underline text-md uppercase">Surat Pernyataan Kesediaan Orang Tua/Wali</h3>
+        </div>
+
+        <div class="space-y-4 flex-shrink-0">
+            <p class="text-[14px]">Yang bertanda tangan di bawah ini:</p>
+            
+            <div class="pl-4">
+                <div class="form-row"><span class="label">Nama Orang Tua</span><span class="mr-2">:</span><input type="text" id="nama_ortu" placeholder=".........................................."></div>
+                <div class="form-row"><span class="label">Pekerjaan</span><span class="mr-2">:</span><input type="text" placeholder=".........................................."></div>
+                <div class="form-row"><span class="label">No. WhatsApp</span><span class="mr-2">:</span><input type="text" placeholder=".........................................."></div>
+            </div>
+
+            <p class="text-[14px]">Menyatakan bahwa selaku Orang Tua/Wali Murid dari siswa:</p>
+
+            <div class="pl-4 bg-gray-50 p-4 rounded-lg border border-gray-200">
+                <div class="form-row">
+                    <span class="label font-bold">Pilih Kelas</span><span class="mr-2">:</span>
+                    <select id="selKelas"><option value="">-- Pilih Kelas --</option><option value="9A">Kelas 9A</option><option value="9B">Kelas 9B</option></select>
+                </div>
+                <div class="form-row">
+                    <span class="label font-bold">Nama Siswa</span><span class="mr-2">:</span>
+                    <select id="selSiswa" disabled><option value="">-- Pilih Nama --</option></select>
+                </div>
+                <div class="form-row">
+                    <span class="label font-bold">Nomor Induk (NIS)</span><span class="mr-2">:</span>
+                    <input type="text" id="nis_val" readonly placeholder="........">
+                </div>
+            </div>
+
+            <div class="text-[14px] text-justify leading-relaxed">
+                <p>
+                    Menyatakan dengan sesungguhnya bahwa saya <strong>BERSEDIA</strong> untuk mengikutsertakan putra/putri saya dalam seluruh rangkaian kegiatan 
+                    <strong>Tes Kemampuan Akademik (TKA)</strong> yang diselenggarakan oleh SMP ABBS Surakarta. 
+                    Demikian surat pernyataan ini saya buat dengan penuh kesadaran untuk dipergunakan sebagaimana mestinya.
+                </p>
+            </div>
+        </div>
+
+        <div style="height: 100px; flex-shrink: 0;"></div>
+
+        <div class="flex justify-end pb-4 flex-shrink-0">
+            <div class="text-center w-64">
+                <p class="text-[14px]">Surakarta, <span id="tgl_skrg"></span></p>
+                <p class="text-[14px] mb-2">Orang Tua / Wali Murid,</p>
+                
+                <div class="relative py-1">
+                    <canvas id="sig-canvas" width="240" height="100" class="mx-auto"></canvas>
+                    <p onclick="clearS()" class="text-[10px] text-red-500 underline cursor-pointer no-print mt-1">Hapus Tanda Tangan</p>
+                </div>
+                
+                <p id="prev_nama" class="font-bold underline uppercase mt-4 text-[14px]">........................................</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Dummy Siswa
+        const students = {
+            "9A": [{n: "Ahmad Fauzi", i: "1001"}, {n: "Annisa Rahma", i: "1002"}],
+            "9B": [{n: "Budi Santoso", i: "2001"}, {n: "Bella Safira", i: "2002"}]
+        };
+
+        // Sinkronisasi Nama Orang Tua
+        document.getElementById('nama_ortu').oninput = (e) => {
+            document.getElementById('prev_nama').innerText = e.target.value || "........................................";
+        };
+
+        // Logika Dropdown
+        const elK = document.getElementById('selKelas');
+        const elS = document.getElementById('selSiswa');
+        elK.onchange = () => {
+            elS.innerHTML = '<option value="">-- Pilih Nama --</option>';
+            document.getElementById('nis_val').value = '';
+            if(elK.value) {
+                elS.disabled = false;
+                students[elK.value].forEach(x => elS.add(new Option(x.n, x.n)));
+            }
+        };
+        elS.onchange = () => {
+            const data = students[elK.value].find(x => x.n === elS.value);
+            document.getElementById('nis_val').value = data ? data.i : '';
+        };
+
+        // Canvas Tanda Tangan
+        const cvs = document.getElementById('sig-canvas');
+        const ctx = cvs.getContext('2d');
+        let drawing = false;
+        ctx.lineWidth = 2;
+        ctx.lineCap = "round";
+
+        function getPos(e) {
+            const r = cvs.getBoundingClientRect();
+            const clientX = (e.clientX || e.touches?.[0].clientX);
+            const clientY = (e.clientY || e.touches?.[0].clientY);
+            return { x: clientX - r.left, y: clientY - r.top };
+        }
+        cvs.onmousedown = (e) => { drawing = true; ctx.beginPath(); const p = getPos(e); ctx.moveTo(p.x, p.y); };
+        cvs.onmousemove = (e) => { if(!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+        window.onmouseup = () => drawing = false;
+        cvs.ontouchstart = (e) => { drawing = true; ctx.beginPath(); const p = getPos(e); ctx.moveTo(p.x, p.y); e.preventDefault(); };
+        cvs.ontouchmove = (e) => { if(!drawing) return; const p = getPos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); e.preventDefault(); };
+        const clearS = () => ctx.clearRect(0,0,cvs.width,cvs.height);
+
+        // Tanggal
+        document.getElementById('tgl_skrg').innerText = new Date().toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'});
+
+        // Fungsi Download
+        async function savePDF() {
+            const el = document.getElementById('printable-area');
+            el.classList.add('is-pdf');
+
+            const opt = {
+                margin: 0,
+                filename: `Surat_TKA_${elS.value || 'Siswa'}.pdf`,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, scrollY: 0 },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            try {
+                await html2pdf().set(opt).from(el).save();
+            } finally {
+                el.classList.remove('is-pdf');
+            }
+        }
+    </script>
+</body>
+</html>
